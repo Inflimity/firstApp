@@ -31,8 +31,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       parent: _fabController,
       curve: Curves.elasticOut,
     );
-    // Animate FAB entrance
-    Future.delayed(const Duration(milliseconds: 300), () {
+    // Animate FAB entrance after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _fabController.forward();
     });
   }

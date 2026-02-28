@@ -5,6 +5,7 @@ import 'package:first_app/main.dart';
 void main() {
   testWidgets('App shows My Tasks header', (WidgetTester tester) async {
     await tester.pumpWidget(const TodoApp());
+    await tester.pumpAndSettle();
     expect(find.text('My Tasks'), findsOneWidget);
     expect(find.text('No tasks yet'), findsOneWidget);
   });
